@@ -1,64 +1,29 @@
-target := my_bsq
+make_includes := ./make_includes/
 
-sources_folder      := ./sources
-objects_folder      := ./objects
-headers_folder      := ./headers
+include $(make_includes)folders.mk
+include $(make_includes)variables.mk
 
-my_lib_sources_folder := ./sources/my_lib
-my_lib_objects_folder := ./objects/my_lib
-my_lib_headers_folder := ./headers/my_lib
+.DELETE_ON_ERROR:
 
-compiler       := gcc
-compiler_flags := -Wall -Wextra -Werror
-gdb_flags      := -ggdb -O0
-asan_flags     := -g3 -fsanitize=address
+all: $(target) $(maps_folder)
 
-sources := $(wildcard $(sources_folder)/*.c)
-headers := $(wildcard $(headers_folder)/*.h)
-objects := $(patsubst $(sources_folder)/%.c, $(objects_folder)/%.o,\
-           $(sources))
+include $(bsq_folder)bsq.mk
+include $(lib_folder)lib.mk
 
-my_lib_sources := $(wildcard $(my_lib_sources_folder)/*.c)
-my_lib_headers := $(wildcard $(my_lib_headers_folder)/*.h)
-my_lib_objects := $(patsubst $(my_lib_sources_folder)/%.c,\
-                  $(my_lib_objects_folder)/%.o, $(my_lib_sources))
+objects: $(bsq_o_folder) $(bsq_o) $(lib_o_folder) $(lib_o)
 
-all: $(target)
+$(target): objects
+	$(compiler) $(warning_flags) -o $(target) $(bsq_o) $(lib_o)
 
-$(target): $(objects) $(my_lib_objects)
-	$(compiler) $(compiler_flags) -o $(target) $(objects) $(my_lib_objects) -lm
-
-$(objects_folder)/%.o: $(sources_folder)/%.c $(headers_folder)/%.h
-	mkdir -p $(objects_folder)
-	$(compiler) $(compiler_flags) -c $< -o $@
-
-$(my_lib_objects_folder)/%.o: $(my_lib_sources_folder)/%.c\
-                              $(my_lib_headers_folder)/%.h
-	mkdir -p $(my_lib_objects_folder)
-	$(compiler) $(compiler_flags) -c $< -o $@
+include $(make_includes)maps.mk
+include $(make_includes)debugging.mk
 
 clean:
-	rm -rf $(objects_folder)/*.o
-	rm -rf $(my_lib_objects_folder)/*.o
+	rm -rf $(bsq_o)
 
 fclean: clean
-	rm -rf $(target) $(objects_folder)
+	rm -rf $(target) $(objects_folder) $(maps_folder)
 
 re: fclean all
 
-gdb: gdb_concatenate all
-
-gdb-re: gdb_concatenate re
-
-gdb_concatenate:
-	$(eval compiler_flags += $(gdb_flags))
-
-asan: asan_concatenate all
-
-asan-re: asan_concatenate re
-
-asan_concatenate:
-	$(eval compiler_flags += $(asan_flags))
-
-.phony: all clean fclean re gdb_concatenate gdb-re gdb\
-        asan_concatenate asan-re asan
+.PHONY: all clean fclean re objects $(debug_phony)
