@@ -1,0 +1,17 @@
+Rough sketch of a plan.
+
+Bring in my_lib of simple functions, so as not to trigger the foreign
+functions alarm.
+
+Generate maps, random and regular.
+Check if file is phony.
+Read the whole file to the memory in 128 kibibytes chunks compressing it into
+bits as we go. It doesn't seem like we have to read file in parts - DoCode's
+storage divided by eight easily fits into its free memory.
+Run at least two algorithms for comparison, better in parallel.
+Find and mark the square.
+Write to standard output stream in the same-sized chunks.
+
+Try enumerations and unions.
+Try C+ classes - structures with function pointers.
+Maybe try to use my_malloc.
