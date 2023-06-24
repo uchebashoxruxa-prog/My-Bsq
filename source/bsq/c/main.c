@@ -1,6 +1,39 @@
 #include "main.h"
 
-int main()
+bool check_arguments(int argument_counter)
 {
+    bool boolean = true;
+    if (argument_counter != 2)
+    {
+        printf("Usage: $>./my_bsq maps/10x10.txt\n");
+        boolean = false;
+    }
+    return boolean;
+}
+
+int get_file_descriptor(char* filename)
+{
+    int file_descriptor = open(filename, O_RDONLY);
+    if (file_descriptor == -1)
+    {
+        perror("Cannot open file");
+    }
+    return file_descriptor;
+}
+
+int main(int argc, char** argv)
+{
+    // to do: Initiate result struct.
+    if ((check_arguments(argc)))
+    {
+        int file_descriptor = get_file_descriptor(argv[1]);
+        if (file_descriptor != -1)
+        {
+            // to do: Work with file.
+            /* Read file in buffer, check and save the buffer.*/
+            close(file_descriptor);
+        }
+    }
+    // to do: Print the result.
     return 0;
 }
