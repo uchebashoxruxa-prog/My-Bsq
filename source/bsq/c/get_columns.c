@@ -1,0 +1,44 @@
+#include "get_columns.h"
+
+bool check_first_row(struct string buffer, uint16_t* columns_size,
+                     uint16_t rows_number)
+{
+    bool file_correct = true;
+    uint16_t i = *columns_size;  // Sets the offset.
+    *columns_size = 0;
+    while (buffer.string[i] != '\n' && i < buffer.size && file_correct)
+    {
+        if (buffer.string[i] == '.' || buffer.string[i] == 'o')
+        {
+            columns_size[0] += 1;
+        }
+        else
+        {
+            file_correct = false;
+        }
+        i++;
+    }
+    if (rows_number > 1 && buffer.string[i] != '\n') file_correct = false;
+    return file_correct;
+}
+
+struct dimensions get_columns(struct string rows, struct string buffer)
+{
+    struct dimensions dimensions = {0, 0};
+    int rows_number = my_atoi(rows.string);
+    if (rows_number != 0)
+    {
+        int offset = my_strlen(rows.string) + 1;
+        uint16_t columns_number = offset;
+        if (check_first_row(buffer, &columns_number, rows_number))
+        {
+            dimensions.rows = rows_number;
+            dimensions.columns = columns_number;
+        }
+        else
+        {
+            my_perror("File's second line broken");
+        }
+    }
+    return dimensions;
+}

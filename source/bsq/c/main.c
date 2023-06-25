@@ -5,7 +5,7 @@ bool check_arguments(int argument_counter)
     bool boolean = true;
     if (argument_counter != 2)
     {
-        printf("Usage: $>./my_bsq maps/10x10.txt\n");
+        my_printf("Usage: my_bsq maps/10x10.txt\n");
         boolean = false;
     }
     return boolean;
@@ -16,10 +16,11 @@ int get_file_descriptor(char* filename)
     int file_descriptor = open(filename, O_RDONLY);
     if (file_descriptor == -1)
     {
-        perror("Cannot open file");
+        my_perror("Cannot open file");
     }
     return file_descriptor;
 }
+
 
 int main(int argc, char** argv)
 {
@@ -31,6 +32,7 @@ int main(int argc, char** argv)
         {
             // to do: Work with file.
             /* Read file in buffer, check and save the buffer.*/
+            read_file(file_descriptor);
             close(file_descriptor);
         }
     }

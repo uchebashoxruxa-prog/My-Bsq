@@ -1,8 +1,5 @@
-#ifndef MY_BSQ_HEADERS_MAIN_H
-#define MY_BSQ_HEADERS_MAIN_H
-
-#include <stdio.h>  // printf
-#include <errno.h>  // errno
+#ifndef MY_BSQ_SOURCE_BSQ_H_MAIN_H
+#define MY_BSQ_SOURCE_BSQ_H_MAIN_H
 
 // open
 #include <sys/types.h>
@@ -14,6 +11,9 @@
 #include <stdbool.h>  // bool
 
 
+#include "my_stdio.h"  // my_perror, my_printf
+#include "read_file.h" // read_file
+
 int main();
 
-#endif  // MY_BSQ_HEADERS_MAIN_H
+#endif  // MY_BSQ_SOURCE_BSQ_H_MAIN_H
