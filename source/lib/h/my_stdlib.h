@@ -14,8 +14,8 @@ You should have received a copy of the GNU Affero General Public
 License along with this program. If not, see
 <https://www.gnu.org/licenses/>. */
 
-#ifndef MY_CURL_HEADERS_MY_LIB_MY_STDLIB_H_
-#define MY_CURL_HEADERS_MY_LIB_MY_STDLIB_H_
+#ifndef MY_BSQ_SOURCE_LIB_H_MY_STDLIB_H_
+#define MY_BSQ_SOURCE_LIB_H_MY_STDLIB_H_
 
 #include <stddef.h>
 #include <stdlib.h>
@@ -34,4 +34,4 @@ char* my_itoa(int number);
 // Returns the amount of digits in a number.
 int integer_length(int number);
 
-#endif  // MY_CURL_HEADERS_MY_LIB_MY_STDLIB_H_
+#endif  // MY_BSQ_SOURCE_LIB_H_MY_STDLIB_H_

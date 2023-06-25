@@ -14,16 +14,17 @@ You should have received a copy of the GNU Affero General Public
 License along with this program. If not, see
 <https://www.gnu.org/licenses/>. */
 
-#ifndef MY_CURL_HEADERS_MY_LIB_MY_STDIO_H_
-#define MY_CURL_HEADERS_MY_LIB_MY_STDIO_H_
-
-#include "constructors.h"
-#include "my_string.h"
-#include "my_stdlib.h"
+#ifndef MY_BSQ_SOURCE_LIB_H_MY_STDIO_H_
+#define MY_BSQ_SOURCE_LIB_H_MY_STDIO_H_
 
 #include <errno.h>
 #include <unistd.h>
 
+#include "constructors.h"
+#include "my_string.h"
+#include "my_stdlib.h"
+#include "my_printf.h"
+
 void my_perror(char *string);
 
-#endif  // MY_CURL_HEADERS_MY_LIB_MY_STDIO_H_
+#endif  // MY_BSQ_SOURCE_LIB_H_MY_STDIO_H_

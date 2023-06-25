@@ -14,10 +14,10 @@ You should have received a copy of the GNU Affero General Public
 License along with this program. If not, see
 <https://www.gnu.org/licenses/>. */
 
-#ifndef MY_CURL_HEADERS_MY_LIB_MY_MATH_H_
-#define MY_CURL_HEADERS_MY_LIB_MY_MATH_H_
+#ifndef MY_BSQ_SOURCE_LIB_H_MY_MATH_H_
+#define MY_BSQ_SOURCE_LIB_H_MY_MATH_H_
 
 // Exponentiates base to power. Returns 0 if power if negative.
 int my_pow(int base, int power);
 
-#endif  // MY_CURL_HEADERS_MY_LIB_MY_MATH_H_
+#endif  // MY_BSQ_SOURCE_LIB_H_MY_MATH_H_

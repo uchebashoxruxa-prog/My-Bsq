@@ -14,8 +14,8 @@ You should have received a copy of the GNU Affero General Public
 License along with this program. If not, see
 <https://www.gnu.org/licenses/>. */
 
-#ifndef MY_CURL_HEADERS_MY_LIB_MY_PRINTF_H_
-#define MY_CURL_HEADERS_MY_LIB_MY_PRINTF_H_
+#ifndef MY_BSQ_SOURCE_LIB_H_MY_PRINTF_H_
+#define MY_BSQ_SOURCE_LIB_H_MY_PRINTF_H_
 
 #include <stdlib.h>
 #include <stdarg.h>
@@ -25,4 +25,4 @@ License along with this program. If not, see
 
 int my_printf(char* restrict format, ...);
 
-#endif  // MY_CURL_HEADERS_MY_LIB_MY_PRINTF_H_
+#endif  // MY_BSQ_SOURCE_LIB_H_MY_PRINTF_H_

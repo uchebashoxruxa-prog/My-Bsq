@@ -14,8 +14,22 @@ You should have received a copy of the GNU Affero General Public
 License along with this program. If not, see
 <https://www.gnu.org/licenses/>. */
 
-#ifndef MY_CURL_HEADERS_MY_LIB_STRUCTURES_H_
-#define MY_CURL_HEADERS_MY_LIB_STRUCTURES_H_
+#ifndef MY_BSQ_SOURCE_LIB_H_STRUCTURES_H_
+#define MY_BSQ_SOURCE_LIB_H_STRUCTURES_H_
+
+#include <stdint.h>  // uint16_t
+
+struct dimensions
+{
+    uint16_t rows;
+    uint16_t columns;
+};
+
+struct string
+{
+    char* string;
+    unsigned size;
+};
 
 typedef struct struct_integer_array
 {
@@ -62,4 +76,4 @@ typedef struct struct_node_and_string
     char* string;
 } node_and_string;
 
-#endif  // MY_CURL_HEADERS_MY_LIB_STRUCTURES_H_
+#endif  // MY_BSQ_SOURCE_LIB_H_STRUCTURES_H_

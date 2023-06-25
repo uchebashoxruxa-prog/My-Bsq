@@ -14,8 +14,8 @@ You should have received a copy of the GNU Affero General Public
 License along with this program. If not, see
 <https://www.gnu.org/licenses/>. */
 
-#ifndef MY_CURL_HEADERS_MY_LIB_MY_READLINE_H_
-#define MY_CURL_HEADERS_MY_LIB_MY_READLINE_H_
+#ifndef MY_BSQ_SOURCE_LIB_H_MY_READLINE_H_
+#define MY_BSQ_SOURCE_LIB_H_MY_READLINE_H_
 
 #include <stdio.h>
 #include <unistd.h>
@@ -67,4 +67,4 @@ int concatenate_nodes(list_node* origin_node, list_node* target_node);
 // Makes all the memory taken up by a linked list free.
 int deallocate_list(list_node** head);
 
-#endif  // MY_CURL_HEADERS_MY_LIB_MY_READLINE_H_
+#endif  // MY_BSQ_SOURCE_LIB_H_MY_READLINE_H_
