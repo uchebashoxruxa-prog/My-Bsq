@@ -24,5 +24,6 @@ void my_perror(char* string)
     write(2, string_2, my_strlen(string_2));
     char* error = my_itoa(errno_save);
     write(2, error, my_strlen(error));
+    write(2, "\n", 1);
     free(error);
 }

@@ -25,7 +25,7 @@ int my_atoi(char* string)
     if (string[0] == '-') negative = 1;
     for (i = 0 + negative; string[i] != '\0'; i++)
     {
-        if (string[i] < 48 || string[i] > 57)
+        if (string[i] < '0' || string[i] > '9')
         {
             return 0;
         }
@@ -33,10 +33,9 @@ int my_atoi(char* string)
     j = i - 1;
     for (i = 0 + negative; string[i] != '\0'; i++)
     {
-        return_value = return_value + (string[i] - 48) * my_pow(10, j - i);
+        return_value = return_value + (string[i] - '0') * my_pow(10, j - i);
     }
-    if (negative) return -return_value;
-    return return_value;
+    return (negative) ? -return_value : return_value;
 }
 
 // Learns the amount of digits in the number, creates a string of the
