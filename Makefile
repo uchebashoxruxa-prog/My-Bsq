@@ -7,8 +7,8 @@ include $(make_includes)variables.mk
 
 all: $(target)
 
-include $(bsq_folder)bsq.mk
 include $(lib_folder)lib.mk
+include $(bsq_folder)bsq.mk
 
 objects := $(bsq_o_folder) $(bsq_o) $(lib_o_folder) $(lib_o)
 
