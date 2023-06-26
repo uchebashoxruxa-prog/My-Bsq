@@ -24,7 +24,7 @@ bool check_first_row(struct string buffer, uint16_t* columns_size,
 
 struct dimensions get_columns(struct string rows, struct string buffer)
 {
-    struct dimensions dimensions = {0, 0};
+    struct dimensions dimensions = {0, 0, &dimensions_product};
     int rows_number = my_atoi(rows.string);
     if (rows_number != 0)
     {

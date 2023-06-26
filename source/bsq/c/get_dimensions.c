@@ -23,7 +23,7 @@ bool rows_to_string(struct string rows, struct string buffer)
 
 struct dimensions get_dimensions(struct string buffer)
 {
-    struct dimensions dimensions = {0, 0};
+    struct dimensions dimensions = {0, 0, &dimensions_product};
     int int_length = 6;
     char* rows_number = malloc(int_length);
     struct string rows = {rows_number, int_length};

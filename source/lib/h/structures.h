@@ -23,12 +23,30 @@ struct dimensions
 {
     uint16_t rows;
     uint16_t columns;
+    uint32_t (*product)(struct dimensions*);
 };
+
+uint32_t dimensions_product(struct dimensions* dimensions);
 
 struct string
 {
     char* string;
     unsigned size;
+};
+
+struct bit_matrix
+{
+    struct dimensions dimensions;
+    uint8_t* row;
+    struct bit_matrix_vtable* vtable;
+    void (*fill)(struct bit_matrix*, struct string);
+};
+
+struct bit_matrix_vtable
+{
+    void (*set_bit)(struct bit_matrix*, uint16_t, uint16_t, bool);
+    uint8_t (*get_bit)(struct bit_matrix*, uint16_t, uint16_t);
+    void (*initialize)(struct bit_matrix*, struct dimensions);
 };
 
 typedef struct struct_integer_array
