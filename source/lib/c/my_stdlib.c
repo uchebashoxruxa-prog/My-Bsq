@@ -72,3 +72,11 @@ int integer_length(int number)
     if (number < 100000) return 5;
     return 0;
 }
+
+struct div my_div(uint32_t numerator, uint32_t denumerator)
+{
+    uint32_t quotient = numerator / denumerator;
+    uint32_t remainder = numerator % denumerator;
+    struct div div = {quotient, remainder};
+    return div;
+}

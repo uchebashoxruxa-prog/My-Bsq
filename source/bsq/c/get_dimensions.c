@@ -36,5 +36,6 @@ struct dimensions get_dimensions(struct string buffer)
     {
         my_perror("File's first line broken");
     }
+    free(rows_number);
     return dimensions;
 }

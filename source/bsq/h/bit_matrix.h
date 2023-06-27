@@ -6,6 +6,7 @@
 
 #include "structures.h"     // dimensions, string
 #include "my_stdio.h"       // my_printf, my_perror
+#include "my_stdlib.h"      // my_div
 #include "my_math.h"        // ceiling_divide
 #include "bit_map.h"        // fill_bit_map
 

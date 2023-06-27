@@ -23,6 +23,6 @@ License along with this program. If not, see
 int my_pow(int base, int power);
 
 // Rounds up integer division.
-uint16_t ceiling_divide(uint16_t dividend, uint16_t divisor);
+uint32_t ceiling_divide(uint32_t dividend, uint16_t divisor);
 
 #endif  // MY_BSQ_SOURCE_LIB_H_MY_MATH_H_

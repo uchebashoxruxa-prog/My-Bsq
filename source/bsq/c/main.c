@@ -32,10 +32,15 @@ int main(int argc, char** argv)
         {
             // to do: Work with file.
             /* Read file in buffer, check and save the buffer.*/
-            read_file(file_descriptor);
+            struct bit_matrix* map  = read_file(file_descriptor);
             close(file_descriptor);
+            if (map)
+            {
+                print_bit_map(map);
+                map->vtable->deconstruct(map);
+            }
+            // to do: Find the biggest square.
         }
     }
-    // to do: Print the result.
     return 0;
 }

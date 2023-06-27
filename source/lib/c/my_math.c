@@ -28,9 +28,9 @@ int my_pow(int base, int power)
     return j;
 }
 
-uint16_t ceiling_divide(uint16_t dividend, uint16_t divisor)
+uint32_t ceiling_divide(uint32_t dividend, uint16_t divisor)
 {
-    uint16_t result = 0;
+    uint32_t result = 0;
     if (divisor)
     {
         result = (dividend == 0 ? 0 : 1 + ((dividend - 1) / divisor));

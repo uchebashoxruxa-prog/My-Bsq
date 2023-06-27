@@ -5,7 +5,8 @@
 TODO - What is the problem? And where is the challenge?
 
 ## Description
-TODO - How have you solved the problem?
+We don't use our previous work on readline to speed up the process.
+With a separate readline we would have to traverse the array twice.
 
 ## Installation
 TODO - How to install your project? npm install? make? make re?

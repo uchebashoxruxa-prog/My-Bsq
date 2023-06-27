@@ -18,6 +18,7 @@ License along with this program. If not, see
 #define MY_BSQ_SOURCE_LIB_H_STRUCTURES_H_
 
 #include <stdint.h>  // uint16_t
+#include <stdbool.h> // bool
 
 struct dimensions
 {
@@ -39,14 +40,15 @@ struct bit_matrix
     struct dimensions dimensions;
     uint8_t* row;
     struct bit_matrix_vtable* vtable;
-    void (*fill)(struct bit_matrix*, struct string);
+    void (*fill)(struct bit_matrix*, struct string, uint32_t);
 };
 
 struct bit_matrix_vtable
 {
-    void (*set_bit)(struct bit_matrix*, uint16_t, uint16_t, bool);
+    void (*set_bit)(struct bit_matrix*, struct dimensions, bool);
     uint8_t (*get_bit)(struct bit_matrix*, uint16_t, uint16_t);
     void (*initialize)(struct bit_matrix*, struct dimensions);
+    void (*deconstruct)(struct bit_matrix*);
 };
 
 typedef struct struct_integer_array

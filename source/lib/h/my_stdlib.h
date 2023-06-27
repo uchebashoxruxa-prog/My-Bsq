@@ -23,6 +23,12 @@ License along with this program. If not, see
 #include "my_math.h"
 #include "my_string.h"
 
+struct div
+{
+    uint32_t quotient;
+    uint32_t remainder;
+};
+
 // Converts a line of ASCII numeral characters to an integer.
 // Return 0 on error.
 
@@ -33,5 +39,8 @@ char* my_itoa(int number);
 
 // Returns the amount of digits in a number.
 int integer_length(int number);
+
+// Returns quotient and remainder of division.
+struct div my_div(uint32_t numerator, uint32_t denumerator);
 
 #endif  // MY_BSQ_SOURCE_LIB_H_MY_STDLIB_H_

@@ -1,28 +1,41 @@
 #include "read_file.h"
 
+struct bit_matrix* buffering(struct bit_matrix* map, struct string buffer,
+                             uint32_t* read_amount)
+{
+    int32_t read_size = buffer.size;
+    if (!*read_amount)
+    {
+        struct dimensions dimensions = get_dimensions(buffer);
+        map = malloc(sizeof(struct bit_matrix));
+        bit_matrix_initialize(map, dimensions);
+        int i = 0;
+        while (buffer.string[i] != '\n') i++;
+        read_size -= i + 1;
+    }
+    if (map && map->dimensions.rows > 0 && map->row)
+    {
+        map->fill(map, buffer, *read_amount);
+    }
+    *read_amount += read_size;
+    return map;
+}
+
 struct bit_matrix* read_file(int file_descriptor)
 {
     struct bit_matrix* map = NULL;
     unsigned page_size = 4096;
-    unsigned buffer_size = 32 * page_size;
+    unsigned buffer_size = 4 * page_size;
     char* buffer_string = malloc(buffer_size);
-    int read_size = read(file_descriptor, buffer_string, buffer_size);
-    if (read_size > 0)
+    int32_t read_size = 0;
+    uint32_t read_amount = 0;
+    while ((read_size = read(file_descriptor, buffer_string, buffer_size)) > 0)
     {
         struct string buffer = {buffer_string, read_size};
-        struct dimensions dimensions = get_dimensions(buffer);
-        if (dimensions.rows > 0)
-        {
-            struct bit_matrix* map = malloc(sizeof(struct bit_matrix));
-            bit_matrix_initialize(map, dimensions);
-            if(map->row)
-            {
-                map->fill(map, buffer);
-                print_bit_map(map);
-            }
-        }
+        map = buffering(map, buffer, &read_amount);
     }
-    else if (read_size == -1)
+    free(buffer_string);
+    if (read_size == -1)
     {
         my_perror("Cannot read file");
     }
