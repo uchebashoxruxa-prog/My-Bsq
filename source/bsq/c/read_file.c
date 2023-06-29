@@ -25,7 +25,7 @@ struct bit_matrix* read_file(int file_descriptor)
 {
     struct bit_matrix* map = NULL;
     unsigned page_size = 4096;
-    unsigned buffer_size = 4 * page_size;
+    unsigned buffer_size = 15 * page_size;
     char* buffer_string = malloc(buffer_size);
     int32_t read_size = 0;
     uint32_t read_amount = 0;

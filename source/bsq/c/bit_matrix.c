@@ -2,9 +2,13 @@
 
 void bit_matrix_set_bit(struct bit_matrix* map, struct dimensions coordinates, bool value)
 {
-    uint32_t index = map->dimensions.rows * coordinates.rows
+    uint32_t index = map->dimensions.columns * coordinates.rows
                      + coordinates.columns;
     struct div div = my_div(index, 8);
+    //my_printf("index - %d\n", index);
+    //print_dimensions(map->dimensions);
+    //print_dimensions(coordinates);
+    //print_div(div);
     if (value)
     {
         map->row[div.quotient] |= 1 << div.remainder;
@@ -17,7 +21,7 @@ void bit_matrix_set_bit(struct bit_matrix* map, struct dimensions coordinates, b
 
 uint8_t bit_matrix_get_bit(struct bit_matrix* map, uint16_t x, uint16_t y)
 {
-    uint32_t index = map->dimensions.rows * y + x;
+    uint32_t index = map->dimensions.columns * y + x;
     struct div div = my_div(index, 8);
     uint8_t row = map->row[div.quotient];
     uint8_t mask = 1 << div.remainder;

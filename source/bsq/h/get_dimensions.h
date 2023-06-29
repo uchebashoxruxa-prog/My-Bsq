@@ -13,4 +13,6 @@ bool rows_to_string(struct string rows, struct string buffer);
 
 struct dimensions get_dimensions(struct string buffer);
 
+void print_dimensions(struct dimensions dimensions);
+
 #endif  // MY_BSQ_SOURCE_BSQ_H_GET_DIMENSIONS_H

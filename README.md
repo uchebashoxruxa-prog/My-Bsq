@@ -8,6 +8,8 @@ TODO - What is the problem? And where is the challenge?
 We don't use our previous work on readline to speed up the process.
 With a separate readline we would have to traverse the array twice.
 
+We read file in 15 pages chunks so that our int32_t variable doesn't overflow.
+
 ## Installation
 TODO - How to install your project? npm install? make? make re?
 

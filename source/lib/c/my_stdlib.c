@@ -80,3 +80,8 @@ struct div my_div(uint32_t numerator, uint32_t denumerator)
     struct div div = {quotient, remainder};
     return div;
 }
+
+void print_div(struct div div)
+{
+    my_printf("quotient - %d, remainder - %d\n", div.quotient, div.remainder);
+}

@@ -39,3 +39,8 @@ struct dimensions get_dimensions(struct string buffer)
     free(rows_number);
     return dimensions;
 }
+
+void print_dimensions(struct dimensions dimensions)
+{
+    my_printf("rows - %d, columns - %d\n", dimensions.rows, dimensions.columns);
+}

@@ -22,6 +22,7 @@ License along with this program. If not, see
 
 #include "my_math.h"
 #include "my_string.h"
+#include "my_stdio.h"
 
 struct div
 {
@@ -42,5 +43,7 @@ int integer_length(int number);
 
 // Returns quotient and remainder of division.
 struct div my_div(uint32_t numerator, uint32_t denumerator);
+
+void print_div(struct div div);
 
 #endif  // MY_BSQ_SOURCE_LIB_H_MY_STDLIB_H_

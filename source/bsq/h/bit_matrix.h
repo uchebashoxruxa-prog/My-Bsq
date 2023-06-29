@@ -9,6 +9,7 @@
 #include "my_stdlib.h"      // my_div
 #include "my_math.h"        // ceiling_divide
 #include "bit_map.h"        // fill_bit_map
+#include "get_dimensions.h" // print_dimensions
 
 void bit_matrix_initialize(struct bit_matrix* map,
                            struct dimensions dimensions);
