@@ -51,6 +51,13 @@ struct bit_matrix_vtable
     void (*deconstruct)(struct bit_matrix*);
 };
 
+struct largest_square
+{
+    int side;
+    int x;
+    int y;
+};
+
 typedef struct struct_integer_array
 {
     int length;

@@ -1,10 +1,9 @@
-#include "bit_map.h"
+#include "fill_bitmap.h"
 
 uint16_t fill_bit_row(struct bit_matrix* map, struct string buffer, struct dimensions coordinates, uint16_t i)
 {
     unsigned j = 0;
     while (i + j < buffer.size && buffer.string[i + j] != '\n')
-           //&& coordinates.rows < map->dimensions.columns)
     {
         if (buffer.string[i + j] == '.')
         {
@@ -57,34 +56,3 @@ void fill_bit_map(struct bit_matrix* map, struct string buffer, uint32_t read_am
     }
     fill_loop(map, buffer, coordinates, i);
 }
-
-void print_bit_row(struct bit_matrix* map, uint16_t y)
-{
-    // To do: put row into a buffer and print the buffer.
-    uint16_t x = 0;
-    while (x < map->dimensions.columns)
-    {
-        if (map->vtable->get_bit(map, x, y))
-        {
-            my_printf(".");
-        }
-        else
-        {
-            my_printf("o");
-        }
-        x++;
-    }
-}
-
-void print_bit_map(struct bit_matrix* map)
-{
-    my_printf("%d\n", map->dimensions.rows);
-    uint16_t y = 0;
-    while (y < map->dimensions.rows)
-    {
-        print_bit_row(map, y);
-        my_printf("\n");
-        y++;
-    }
-}
-

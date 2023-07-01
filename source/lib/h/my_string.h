@@ -47,7 +47,7 @@ char* reverse_string(char* string);
 char* add_char_to_string(char* string, char character);
 
 // Fills the string with the characters up to a length.
-char* my_memset(char* string, char character, int length);
+void* my_memset(void* string, char character, int length);
 
 // Copies memory byte by byte from the source to the destination.
 // Continues to do so for "length" bytes.

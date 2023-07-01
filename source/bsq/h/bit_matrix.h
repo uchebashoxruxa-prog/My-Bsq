@@ -8,7 +8,7 @@
 #include "my_stdio.h"       // my_printf, my_perror
 #include "my_stdlib.h"      // my_div
 #include "my_math.h"        // ceiling_divide
-#include "bit_map.h"        // fill_bit_map
+#include "fill_bitmap.h"        // fill_bit_map
 #include "get_dimensions.h" // print_dimensions
 
 void bit_matrix_initialize(struct bit_matrix* map,

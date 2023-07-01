@@ -21,25 +21,21 @@ int get_file_descriptor(char* filename)
     return file_descriptor;
 }
 
-
 int main(int argc, char** argv)
 {
-    // to do: Initiate result struct.
     if ((check_arguments(argc)))
     {
         int file_descriptor = get_file_descriptor(argv[1]);
         if (file_descriptor != -1)
         {
-            // to do: Work with file.
-            /* Read file in buffer, check and save the buffer.*/
             struct bit_matrix* map  = read_file(file_descriptor);
             close(file_descriptor);
             if (map)
             {
-                print_bit_map(map);
+                struct largest_square pack = find_square(map);
+                print_bit_map(map, pack);
                 map->vtable->deconstruct(map);
             }
-            // to do: Find the biggest square.
         }
     }
     return 0;

@@ -5,10 +5,6 @@ void bit_matrix_set_bit(struct bit_matrix* map, struct dimensions coordinates, b
     uint32_t index = map->dimensions.columns * coordinates.rows
                      + coordinates.columns;
     struct div div = my_div(index, 8);
-    //my_printf("index - %d\n", index);
-    //print_dimensions(map->dimensions);
-    //print_dimensions(coordinates);
-    //print_div(div);
     if (value)
     {
         map->row[div.quotient] |= 1 << div.remainder;

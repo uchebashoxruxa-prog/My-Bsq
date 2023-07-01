@@ -121,11 +121,12 @@ char* add_char_to_string(char* string, char character)
     return new_string;
 }
 
-char* my_memset(char* string, char character, int length)
+void* my_memset(void* string, char character, int length)
 {
+    char* stringy = string;
     for (int i = 0; i < length; i++)
     {
-        string[i] = character;
+        stringy[i] = character;
     }
     return string;
 }
