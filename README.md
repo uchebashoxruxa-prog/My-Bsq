@@ -12,8 +12,7 @@ known and probably the best performing sequential algorithm that works in\
 O(rows * columns) time. We store previous solutions in a row sized array,\
 so we make use of O(columns) auxiliary space.\
 In a review of another project from 2021 we can see execution time measured\
-by a test system - 0.474 seconds. Gandalf measures our time as 0.025 seconds\
-with glibc malloc.
+by a test system - 0.474 seconds. Gandalf measures our time as 0.025 seconds.
 
 We explore the object oriented approach to program writing in this project.\
 We have inheritance of dimensions and coordinates structures from the common\
@@ -22,6 +21,10 @@ We have function pointers in a vitual table to save space, which allows for\
 polymorphism - structure bit_matrix can be both constructor and\
 destructor, both reader and writer to its data members, depending on\
 how you invoke it.
+
+We used doxygen to draw the structures hierarchy, and tceetree to draw the\
+callgraph, although function pointers pose a challenge for our future\
+documentation attempts.
 
 We read file in 15 pages chunks so that reading large files is fast and\
 our int32_t variable doesn't overflow. Any single dimension of the map is\
