@@ -43,10 +43,9 @@ void print_bit_row_cases(struct bit_matrix* map, struct dimensions coordinates,
 // columns filling it with other function's help and writes the resulting string
 // to the standard output.
 void print_bit_row(struct bit_matrix* map, uint16_t y,
-                   struct largest_square pack)
+                   struct largest_square pack, char* row)
 {
     uint16_t x = 0;
-    char* row = malloc(map->dimensions.base.columns + 1);
     while (x < map->dimensions.base.columns)
     {
         struct dimensions_base base = {y, x};
@@ -56,7 +55,6 @@ void print_bit_row(struct bit_matrix* map, uint16_t y,
     }
     row[map->dimensions.base.columns] = '\n';
     write(1, row, map->dimensions.base.columns + 1);
-    free(row);
 }
 
 
@@ -64,9 +62,11 @@ void print_bit_row(struct bit_matrix* map, uint16_t y,
 void print_bit_map(struct bit_matrix* map, struct largest_square pack)
 {
     uint16_t y = 0;
+    char* row = my_malloc(map->dimensions.base.columns + 1);
     while (y < map->dimensions.base.rows)
     {
-        print_bit_row(map, y, pack);
+        print_bit_row(map, y, pack, row);
         y++;
     }
+    my_free(row);
 }

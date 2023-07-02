@@ -20,6 +20,8 @@ License along with this program. If not, see
 #include <stdlib.h>  // malloc
 
 #include "structures.h"  // dimensions, string
+#include "my_calloc.h"
+#include "my_free.h"
 
 // Returns the size and lower-right coordinate of the first of the squares
 // with the largest size.

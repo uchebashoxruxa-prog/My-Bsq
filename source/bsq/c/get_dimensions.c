@@ -44,7 +44,7 @@ struct dimensions get_dimensions(struct string buffer)
     struct dimensions_base base = {0, 0};
     struct dimensions dimensions = {base, &dimensions_product};
     int int_length = 6;
-    char* rows_number = malloc(int_length);
+    char* rows_number = my_malloc(int_length);
     struct string rows = {rows_number, int_length};
     bool file_broken = rows_to_string(rows, buffer);
     if (!file_broken)
@@ -55,6 +55,6 @@ struct dimensions get_dimensions(struct string buffer)
     {
         my_perror("File's first line broken");
     }
-    free(rows_number);
+    my_free(rows_number);
     return dimensions;
 }

@@ -41,7 +41,7 @@ uint16_t fill_bit_row(struct bit_matrix* map, struct string buffer,
     return j;
 }
 
-// Iterates over the map's columns. Calls helper for the rows.
+// Iterates over the map's rows. Calls helper for a row.
 void fill_loop(struct bit_matrix* map, struct string buffer,
                struct dimensions coordinates, uint16_t i)
 {

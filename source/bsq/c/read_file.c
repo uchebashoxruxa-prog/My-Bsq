@@ -45,7 +45,7 @@ struct bit_matrix* read_file(int file_descriptor)
     struct bit_matrix* map = NULL;
     unsigned page_size = 4096;
     unsigned buffer_size = 15 * page_size;
-    char* buffer_string = malloc(buffer_size);
+    char* buffer_string = my_malloc(buffer_size);
     int32_t read_size = 0;
     uint32_t read_amount = 0;
     while ((read_size = read(file_descriptor, buffer_string, buffer_size)) > 0)
@@ -53,7 +53,7 @@ struct bit_matrix* read_file(int file_descriptor)
         struct string buffer = {buffer_string, read_size};
         map = buffering(map, buffer, &read_amount);
     }
-    free(buffer_string);
+    my_free(buffer_string);
     if (read_size == -1)
     {
         my_perror("Cannot read file");

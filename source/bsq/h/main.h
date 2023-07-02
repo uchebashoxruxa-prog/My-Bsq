@@ -27,6 +27,7 @@ License along with this program. If not, see
 #include "my_stdio.h"     // my_perror, my_printf
 #include "read_file.h"    // read_file
 #include "find_square.h"  // find_square
+#include "tree_print.h"
 
 // The main function.
 int main();

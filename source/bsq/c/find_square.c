@@ -51,8 +51,8 @@ void find_square_inner_loop(struct bit_matrix* map, struct largest_square* pack,
 // Allocates two helper strings and swaps them after each helper function call.
 struct largest_square find_square(struct bit_matrix* map)
 {
-    uint16_t* square = calloc(map->dimensions.base.columns, sizeof(uint16_t));
-    uint16_t* spare = calloc(map->dimensions.base.columns, sizeof(uint16_t));
+    uint16_t* square = my_calloc(map->dimensions.base.columns, sizeof(uint16_t));
+    uint16_t* spare = my_calloc(map->dimensions.base.columns, sizeof(uint16_t));
     struct dimensions_base base = {0, 0};
     struct largest_square pack = {base, 0};
     for (uint16_t i = 0; i < map->dimensions.base.rows; i++)
@@ -62,7 +62,7 @@ struct largest_square find_square(struct bit_matrix* map)
         square = spare;
         spare = swap;
     }
-    free(square);
-    free(spare);
+    my_free(square);
+    my_free(spare);
     return pack;
 }

@@ -47,22 +47,22 @@ uint8_t bit_matrix_get_bit(struct bit_matrix* map, uint16_t x, uint16_t y)
 
 void bit_matrix_deconstruct(struct bit_matrix* map)
 {
-    free(map->row);
-    free(map->vtable);
-    free(map);
+    my_free(map->row);
+    my_free(map->vtable);
+    my_free(map);
 }
 
 // Allocates and fills in all the nested structures' function pointers.
 struct bit_matrix* bit_matrix_initialize(struct bit_matrix* map,
                                          struct dimensions dimensions)
 {
-    map = malloc(sizeof(struct bit_matrix));
+    map = my_malloc(sizeof(struct bit_matrix));
     map->dimensions = dimensions;
     uint32_t product = map->dimensions.product(&map->dimensions);
     uint32_t bytes_number = ceiling_divide(product, 8);
-    map->row = malloc(bytes_number);
+    map->row = my_malloc(bytes_number);
     if (!map->row) my_perror("Cannot allocate map->row");
-    map->vtable = malloc(sizeof(struct bit_matrix_vtable));
+    map->vtable = my_malloc(sizeof(struct bit_matrix_vtable));
     map->vtable->set_bit = &bit_matrix_set_bit;
     map->vtable->get_bit = &bit_matrix_get_bit;
     map->vtable->initialize = &bit_matrix_initialize;
