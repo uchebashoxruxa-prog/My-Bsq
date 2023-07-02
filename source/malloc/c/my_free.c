@@ -102,6 +102,7 @@ size_t get_bin_size(void* pointer)
 int free_bin(void* pointer)
 {
     bins_t bins = get_bins();
+    if (!bins.address) return 0;
     int tree_size = bins.tree_size;
     tree_t* root = to_p((bins.address + tree_size)->offset);
     tree_t* node = find_node(bins, root, pointer);
