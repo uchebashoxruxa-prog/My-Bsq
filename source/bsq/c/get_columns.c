@@ -1,5 +1,7 @@
 #include "get_columns.h"
 
+// Iteratively checks the second line of the file and writes the number of
+// characters in it to a variable of the caller.
 bool check_first_row(struct string buffer, uint16_t* columns_size,
                      uint16_t rows_number)
 {
@@ -22,6 +24,8 @@ bool check_first_row(struct string buffer, uint16_t* columns_size,
     return file_correct;
 }
 
+// Fills the dimensions structure with the number of columns from the helper
+// and the number of rows from the caller.
 struct dimensions get_columns(struct string rows, struct string buffer)
 {
     struct dimensions_base base = {0, 0};

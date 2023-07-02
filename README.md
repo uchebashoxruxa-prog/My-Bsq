@@ -2,7 +2,7 @@
 ***
 
 ## Task
-TODO - What is the problem? And where is the challenge?
+To find the biggest empty square in a two dimensional map dotted with obstacles.
 
 ## Description
 We don't use our previous work on readline to speed up the process.\
@@ -13,8 +13,8 @@ our int32_t variable doesn't overflow.
 
 We use iterative dynamic programming approach of bottom-up, tabulation variety\
 to solve this variation of the longest common substring problem. We couldn't\
-find any generalized parallelization technique, so we used a widely known and\
-probably the best performing sequential algorithm that works in\
+find any generalized parallelization technique, therefore we used a widely\
+known and probably the best performing sequential algorithm that works in\
 O(rows * columns) time. We store previous solutions in a row sized array,\
 so we make use of O(columns) auxiliary space.\
 In a review of another project from 2021 we can see execution time measured\
@@ -23,22 +23,26 @@ by a test system - 0.474 seconds. Gandalf measures our time as 0.025 seconds.
 We explore the object oriented approach to writing programs in this project.\
 We have inheritance of dimensions and coordinates structures from the common\
 base.\
-We have function pointers in a vitual table to save space so that most likely\
-counts as polymorphism - structure bit_matrix can be both constructor and\
-destructor, both reader and writer to its own data members, all depending on\
+We have function pointers in a vitual table to save space, which allows for\
+polymorphism - structure bit_matrix can be both constructor and\
+destructor, both reader and writer to its data members, depending on\
 how you invoke it.
 
 ## Installation
-TODO - How to install your project? npm install? make? make re?
+Obtain a copy of the project and run make in the root directory.
+It will create a my_bsq executable.
 
 ## Usage
-TODO - How does it work?
+Run tests.sh from scripts folder to create test maps.
+Run my_bsq with a map as argument to find the largest square.
 ```
-./my_project argument1 argument2
+$>./scripts/tests.sh
+$>./my_bsq maps/10x10.txt
 ```
 
 ### The Core Team
-
+Timur Timak
+Shoxrux Xamrayev
 
 <span><i>Made at <a href='https://qwasar.io'>Qwasar SV -- Software Engineering School</a></i></span>
 <span><img alt='Qwasar SV -- Software Engineering School's Logo' src='https://storage.googleapis.com/qwasar-public/qwasar-logo_50x50.png' width='20px'></span>

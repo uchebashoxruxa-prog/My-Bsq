@@ -1,5 +1,7 @@
 #include "read_file.h"
 
+// Keeps track of the read amount in a variable of the caller, performs
+// the initial and routine writes to the structure.
 struct bit_matrix* buffering(struct bit_matrix* map, struct string buffer,
                              uint32_t* read_amount)
 {
@@ -20,6 +22,8 @@ struct bit_matrix* buffering(struct bit_matrix* map, struct string buffer,
     return map;
 }
 
+// Defines the page size, allocates the reading buffer, reads the file until
+// the end, saving it to the bit_matrix structure.
 struct bit_matrix* read_file(int file_descriptor)
 {
     struct bit_matrix* map = NULL;

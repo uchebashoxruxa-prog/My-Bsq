@@ -1,12 +1,17 @@
 #include "find_square.h"
 
-int min(int ant, int bee)
+// Returns the smallest of the two values.
+int min(int first, int second)
 {
-    int cat = ant;
-    if (bee < ant) cat = bee;
-    return cat;
+    int smallest = first;
+    if (second < first) smallest = second;
+    return smallest;
 }
 
+// The algorithm function obtains a bit of the bitmap, adds one to it and the
+// minimum of the three surrounding cells containing minimums from the previous
+// iterations. Saves the result into the caller's string. Updates the largest
+// found size in the caller's structure.
 void find_square_inner_loop(struct bit_matrix* map, struct largest_square* pack,
                             uint16_t i, uint16_t* square, uint16_t* spare)
 {
@@ -27,6 +32,7 @@ void find_square_inner_loop(struct bit_matrix* map, struct largest_square* pack,
     }
 }
 
+// Allocates two helper strings and swaps them after each helper function call.
 struct largest_square find_square(struct bit_matrix* map)
 {
     uint16_t* square = calloc(map->dimensions.base.columns, sizeof(uint16_t));

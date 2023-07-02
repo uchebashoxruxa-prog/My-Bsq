@@ -7,9 +7,7 @@
 #include "my_stdio.h"    // my_perror
 #include "structures.h"  // dimensions, string
 
-bool check_first_row(struct string buffer, uint16_t* columns_size,
-                     uint16_t rows_number);
-
+// Gets the number of columns from the second line of the file.
 struct dimensions get_columns(struct string rows, struct string buffer);
 
 #endif  // MY_BSQ_SOURCE_BSQ_H_GET_COLUMNS_H

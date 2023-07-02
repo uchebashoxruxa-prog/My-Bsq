@@ -1,5 +1,6 @@
 #include "fill_bitmap.h"
 
+// Checks the current line and writes it to the bit_matrix structure.
 uint16_t fill_bit_row(struct bit_matrix* map, struct string buffer,
                       struct dimensions coordinates, uint16_t i)
 {
@@ -24,6 +25,7 @@ uint16_t fill_bit_row(struct bit_matrix* map, struct string buffer,
     return j;
 }
 
+// Iterates over the map's columns. Calls helper for the rows.
 void fill_loop(struct bit_matrix* map, struct string buffer,
                struct dimensions coordinates, uint16_t i)
 {
@@ -41,6 +43,8 @@ void fill_loop(struct bit_matrix* map, struct string buffer,
     }
 }
 
+// Converts the mark on the one-dimensional map representation to two-dimensional
+// coordinates and passes them to the helper.
 void fill_bit_map(struct bit_matrix* map, struct string buffer,
                   uint32_t read_amount)
 {

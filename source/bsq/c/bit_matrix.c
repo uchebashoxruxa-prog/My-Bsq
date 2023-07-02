@@ -1,5 +1,6 @@
 #include "bit_matrix.h"
 
+// Performs bit shiftings to help map the file to memory.
 void bit_matrix_set_bit(struct bit_matrix* map, struct dimensions coordinates,
                         bool value)
 {
@@ -16,6 +17,7 @@ void bit_matrix_set_bit(struct bit_matrix* map, struct dimensions coordinates,
     }
 }
 
+// Masks the relevant byte of the matrix to get the required bit.
 uint8_t bit_matrix_get_bit(struct bit_matrix* map, uint16_t x, uint16_t y)
 {
     uint32_t index = map->dimensions.base.columns * y + x;
@@ -34,6 +36,7 @@ void bit_matrix_deconstruct(struct bit_matrix* map)
     free(map);
 }
 
+// Allocates and fills in all the nested structures' function pointers.
 struct bit_matrix* bit_matrix_initialize(struct bit_matrix* map,
                                          struct dimensions dimensions)
 {

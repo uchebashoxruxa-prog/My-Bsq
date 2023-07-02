@@ -1,5 +1,7 @@
 #include "print_bitmap.h"
 
+// Checks whether the current coordinate is within the largest square's range,
+// marks it with 'x' if it is or with dots and doughnuts appropriately.
 void print_bit_row_cases(struct bit_matrix* map, struct dimensions coordinates,
                          struct largest_square pack, char* row)
 {
@@ -21,6 +23,9 @@ void print_bit_row_cases(struct bit_matrix* map, struct dimensions coordinates,
     }
 }
 
+// Dynamically allocates a string for row representation, iterates over
+// columns filling it with other function's help and writes the resulting string
+// to the standard output.
 void print_bit_row(struct bit_matrix* map, uint16_t y,
                    struct largest_square pack)
 {
@@ -38,6 +43,8 @@ void print_bit_row(struct bit_matrix* map, uint16_t y,
     free(row);
 }
 
+
+// Iterates over rows.
 void print_bit_map(struct bit_matrix* map, struct largest_square pack)
 {
     uint16_t y = 0;

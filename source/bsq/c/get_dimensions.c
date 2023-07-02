@@ -1,5 +1,6 @@
 #include "get_dimensions.h"
 
+// Iteratively checks the first line of the file and returns it as string.
 bool rows_to_string(struct string rows, struct string buffer)
 {
     bool file_broken = false;
@@ -21,6 +22,7 @@ bool rows_to_string(struct string rows, struct string buffer)
     return file_broken;
 }
 
+// Puts the first line in a string and sends it to the helper.
 struct dimensions get_dimensions(struct string buffer)
 {
     struct dimensions_base base = {0, 0};
@@ -41,8 +43,3 @@ struct dimensions get_dimensions(struct string buffer)
     return dimensions;
 }
 
-void print_dimensions(struct dimensions dimensions)
-{
-    my_printf("rows - %d, columns - %d\n", dimensions.base.rows,
-              dimensions.base.columns);
-}

@@ -11,6 +11,7 @@
 #include "fill_bitmap.h"     // fill_bit_map
 #include "get_dimensions.h"  // print_dimensions
 
+// Initializes the bit_matrix structure.
 struct bit_matrix* bit_matrix_initialize(struct bit_matrix* map,
                                          struct dimensions dimensions);
 

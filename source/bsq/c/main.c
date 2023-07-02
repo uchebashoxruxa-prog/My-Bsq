@@ -21,6 +21,7 @@ int get_file_descriptor(char* filename)
     return file_descriptor;
 }
 
+// Opens and reads the file, finds and prints the square.
 int main(int argc, char** argv)
 {
     if ((check_arguments(argc)))

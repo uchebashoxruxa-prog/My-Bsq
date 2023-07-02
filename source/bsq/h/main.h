@@ -12,6 +12,7 @@
 #include "read_file.h"    // read_file
 #include "find_square.h"  // find_square
 
+// The main function.
 int main();
 
 #endif  // MY_BSQ_SOURCE_BSQ_H_MAIN_H

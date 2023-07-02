@@ -9,10 +9,7 @@
 #include "structures.h"   // dimensions, string
 #include "get_columns.h"  // get_columns
 
-bool rows_to_string(struct string rows, struct string buffer);
-
+// Gets map dimensions from a file.
 struct dimensions get_dimensions(struct string buffer);
-
-void print_dimensions(struct dimensions dimensions);
 
 #endif  // MY_BSQ_SOURCE_BSQ_H_GET_DIMENSIONS_H
