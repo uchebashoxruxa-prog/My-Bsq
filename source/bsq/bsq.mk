@@ -11,4 +11,5 @@ $(bsq_o_folder):
 
 $(bsq_o): $(bsq_o_folder)%.o: $(bsq_c_folder)%.c
 	mkdir -p $(bsq_o_folder)
-	$(compiler) $(warning_flags) -I$(bsq_h_folder) -I$(lib_h_folder) -c $< -o $@
+	$(compiler) $(warning_flags) -I$(bsq_h_folder) -I$(lib_h_folder) \
+    -I$(malloc_h_folder) -c $< -o $@

@@ -8,12 +8,15 @@ include $(make_includes)variables.mk
 all: $(target)
 
 include $(lib_folder)lib.mk
+include $(malloc_folder)malloc.mk
 include $(bsq_folder)bsq.mk
 
-objects := $(bsq_o_folder) $(bsq_o) $(lib_o_folder) $(lib_o)
+objects := $(bsq_o_folder) $(bsq_o) $(lib_o_folder) $(lib_o)\
+           $(malloc_o_folder) $(malloc_o)
+
 
 $(target): $(objects)
-	$(compiler) $(warning_flags) -o $(target) $(bsq_o) $(lib_o)
+	$(compiler) $(warning_flags) -o $(target) $(bsq_o) $(lib_o) $(malloc_o) -lm
 
 include $(make_includes)debugging.mk
 
