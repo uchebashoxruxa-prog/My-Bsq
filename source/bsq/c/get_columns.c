@@ -24,7 +24,8 @@ bool check_first_row(struct string buffer, uint16_t* columns_size,
 
 struct dimensions get_columns(struct string rows, struct string buffer)
 {
-    struct dimensions dimensions = {0, 0, &dimensions_product};
+    struct dimensions_base base = {0, 0};
+    struct dimensions dimensions = {base, &dimensions_product};
     int rows_number = my_atoi(rows.string);
     if (rows_number != 0)
     {
@@ -32,8 +33,8 @@ struct dimensions get_columns(struct string rows, struct string buffer)
         uint16_t columns_number = offset;
         if (check_first_row(buffer, &columns_number, rows_number))
         {
-            dimensions.rows = rows_number;
-            dimensions.columns = columns_number;
+            dimensions.base.rows = rows_number;
+            dimensions.base.columns = columns_number;
         }
         else
         {

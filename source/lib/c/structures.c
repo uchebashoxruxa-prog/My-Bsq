@@ -18,5 +18,5 @@ License along with this program. If not, see
 
 uint32_t dimensions_product(struct dimensions* dimensions)
 {
-    return dimensions->rows * dimensions->columns;
+    return dimensions->base.rows * dimensions->base.columns;
 }

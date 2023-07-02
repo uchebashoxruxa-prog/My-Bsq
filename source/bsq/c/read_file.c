@@ -7,13 +7,12 @@ struct bit_matrix* buffering(struct bit_matrix* map, struct string buffer,
     if (!*read_amount)
     {
         struct dimensions dimensions = get_dimensions(buffer);
-        map = malloc(sizeof(struct bit_matrix));
-        bit_matrix_initialize(map, dimensions);
+        map = bit_matrix_initialize(map, dimensions);
         int i = 0;
         while (buffer.string[i] != '\n') i++;
         read_size -= i + 1;
     }
-    if (map && map->dimensions.rows > 0 && map->row)
+    if (map && map->dimensions.base.rows > 0 && map->row)
     {
         map->fill(map, buffer, *read_amount);
     }

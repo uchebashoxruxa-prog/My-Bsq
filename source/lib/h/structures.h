@@ -20,10 +20,15 @@ License along with this program. If not, see
 #include <stdint.h>  // uint16_t
 #include <stdbool.h> // bool
 
-struct dimensions
+struct dimensions_base
 {
     uint16_t rows;
     uint16_t columns;
+};
+
+struct dimensions
+{
+    struct dimensions_base base;
     uint32_t (*product)(struct dimensions*);
 };
 
@@ -47,15 +52,14 @@ struct bit_matrix_vtable
 {
     void (*set_bit)(struct bit_matrix*, struct dimensions, bool);
     uint8_t (*get_bit)(struct bit_matrix*, uint16_t, uint16_t);
-    void (*initialize)(struct bit_matrix*, struct dimensions);
+    struct bit_matrix* (*initialize)(struct bit_matrix*, struct dimensions);
     void (*deconstruct)(struct bit_matrix*);
 };
 
 struct largest_square
 {
-    int side;
-    int x;
-    int y;
+    struct dimensions_base base;
+    uint16_t side;
 };
 
 typedef struct struct_integer_array

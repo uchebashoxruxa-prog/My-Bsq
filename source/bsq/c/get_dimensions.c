@@ -23,7 +23,8 @@ bool rows_to_string(struct string rows, struct string buffer)
 
 struct dimensions get_dimensions(struct string buffer)
 {
-    struct dimensions dimensions = {0, 0, &dimensions_product};
+    struct dimensions_base base = {0, 0};
+    struct dimensions dimensions = {base, &dimensions_product};
     int int_length = 6;
     char* rows_number = malloc(int_length);
     struct string rows = {rows_number, int_length};
@@ -42,5 +43,5 @@ struct dimensions get_dimensions(struct string buffer)
 
 void print_dimensions(struct dimensions dimensions)
 {
-    my_printf("rows - %d, columns - %d\n", dimensions.rows, dimensions.columns);
+    my_printf("rows - %d, columns - %d\n", dimensions.base.rows, dimensions.base.columns);
 }

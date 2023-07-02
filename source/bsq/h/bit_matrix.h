@@ -11,7 +11,7 @@
 #include "fill_bitmap.h"        // fill_bit_map
 #include "get_dimensions.h" // print_dimensions
 
-void bit_matrix_initialize(struct bit_matrix* map,
-                           struct dimensions dimensions);
+struct bit_matrix* bit_matrix_initialize(struct bit_matrix* map,
+                                         struct dimensions dimensions);
 
 #endif  // MY_BSQ_SOURCE_BSQ_H_BIT_MATRIX_H

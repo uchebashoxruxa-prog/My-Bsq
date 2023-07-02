@@ -17,7 +17,7 @@ uint16_t fill_bit_row(struct bit_matrix* map, struct string buffer, struct dimen
         {
             my_perror("File is broken");
         }
-        coordinates.columns++;
+        coordinates.base.columns++;
         j++;
     }
     return j;
@@ -30,24 +30,25 @@ void fill_loop(struct bit_matrix* map, struct string buffer, struct dimensions c
         if (buffer.string[i] == '\n')
         {
             i++;
-            coordinates.columns = 0;
-            coordinates.rows++;
+            coordinates.base.columns = 0;
+            coordinates.base.rows++;
         }
         i += fill_bit_row(map, buffer, coordinates, i) + 1;
-        coordinates.rows++;
-        coordinates.columns = 0;
+        coordinates.base.rows++;
+        coordinates.base.columns = 0;
     }
 }
 
 void fill_bit_map(struct bit_matrix* map, struct string buffer, uint32_t read_amount)
 {
-    struct dimensions coordinates = {0, 0, &dimensions_product};
+    struct dimensions_base base = {0, 0};
+    struct dimensions coordinates = {base, &dimensions_product};
     uint16_t i = 0;
     if (read_amount > 0)
     {
-        struct div div = my_div(read_amount, map->dimensions.columns + 1);
-        coordinates.rows = div.quotient;
-        coordinates.columns = div.remainder;
+        struct div div = my_div(read_amount, map->dimensions.base.columns + 1);
+        coordinates.base.rows = div.quotient;
+        coordinates.base.columns = div.remainder;
     }
     else
     {

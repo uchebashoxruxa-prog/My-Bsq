@@ -2,8 +2,8 @@
 
 void bit_matrix_set_bit(struct bit_matrix* map, struct dimensions coordinates, bool value)
 {
-    uint32_t index = map->dimensions.columns * coordinates.rows
-                     + coordinates.columns;
+    uint32_t index = map->dimensions.base.columns * coordinates.base.rows
+                     + coordinates.base.columns;
     struct div div = my_div(index, 8);
     if (value)
     {
@@ -17,7 +17,7 @@ void bit_matrix_set_bit(struct bit_matrix* map, struct dimensions coordinates, b
 
 uint8_t bit_matrix_get_bit(struct bit_matrix* map, uint16_t x, uint16_t y)
 {
-    uint32_t index = map->dimensions.columns * y + x;
+    uint32_t index = map->dimensions.base.columns * y + x;
     struct div div = my_div(index, 8);
     uint8_t row = map->row[div.quotient];
     uint8_t mask = 1 << div.remainder;
@@ -33,9 +33,10 @@ void bit_matrix_deconstruct(struct bit_matrix* map)
     free(map);
 }
 
-void bit_matrix_initialize(struct bit_matrix* map,
-                           struct dimensions dimensions)
+struct bit_matrix* bit_matrix_initialize(struct bit_matrix* map,
+                                         struct dimensions dimensions)
 {
+    map = malloc(sizeof(struct bit_matrix));
     map->dimensions = dimensions;
     uint32_t product = map->dimensions.product(&map->dimensions);
     uint32_t bytes_number = ceiling_divide(product, 8);
@@ -47,4 +48,5 @@ void bit_matrix_initialize(struct bit_matrix* map,
     map->vtable->initialize = &bit_matrix_initialize;
     map->vtable->deconstruct = &bit_matrix_deconstruct;
     map->fill = &fill_bit_map;
+    return map;
 }
