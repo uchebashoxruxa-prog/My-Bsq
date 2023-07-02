@@ -2,7 +2,6 @@
 
 if ((scalar @ARGV) != 2)
 {
-  #print "program x y density\n";
   print "Program takes two arguments - x and y.\n";
   print "Density decided on random.\n";
   exit;
@@ -11,7 +10,6 @@ if ((scalar @ARGV) != 2)
 my $x = $ARGV[0];
 my $y = $ARGV[1];
 my $density = int(rand($y)*2);
-#my $density = $ARGV[2];
 my $i = 0;
 my $j = 0;
 
