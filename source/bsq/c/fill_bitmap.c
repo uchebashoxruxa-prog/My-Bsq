@@ -1,6 +1,7 @@
 #include "fill_bitmap.h"
 
-uint16_t fill_bit_row(struct bit_matrix* map, struct string buffer, struct dimensions coordinates, uint16_t i)
+uint16_t fill_bit_row(struct bit_matrix* map, struct string buffer,
+                      struct dimensions coordinates, uint16_t i)
 {
     unsigned j = 0;
     while (i + j < buffer.size && buffer.string[i + j] != '\n')
@@ -23,7 +24,8 @@ uint16_t fill_bit_row(struct bit_matrix* map, struct string buffer, struct dimen
     return j;
 }
 
-void fill_loop(struct bit_matrix* map, struct string buffer, struct dimensions coordinates, uint16_t i)
+void fill_loop(struct bit_matrix* map, struct string buffer,
+               struct dimensions coordinates, uint16_t i)
 {
     while (i < buffer.size)
     {
@@ -39,7 +41,8 @@ void fill_loop(struct bit_matrix* map, struct string buffer, struct dimensions c
     }
 }
 
-void fill_bit_map(struct bit_matrix* map, struct string buffer, uint32_t read_amount)
+void fill_bit_map(struct bit_matrix* map, struct string buffer,
+                  uint32_t read_amount)
 {
     struct dimensions coordinates = {0, 0, &dimensions_product};
     uint16_t i = 0;

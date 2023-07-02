@@ -28,7 +28,7 @@ int main(int argc, char** argv)
         int file_descriptor = get_file_descriptor(argv[1]);
         if (file_descriptor != -1)
         {
-            struct bit_matrix* map  = read_file(file_descriptor);
+            struct bit_matrix* map = read_file(file_descriptor);
             close(file_descriptor);
             if (map)
             {

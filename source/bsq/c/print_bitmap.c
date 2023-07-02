@@ -5,8 +5,7 @@ void print_bit_row_cases(struct bit_matrix* map, struct dimensions coordinates,
 {
     if (coordinates.columns > pack.x - pack.side &&
         coordinates.columns <= pack.x &&
-        coordinates.rows > pack.y - pack.side &&
-        coordinates.rows <= pack.y)
+        coordinates.rows > pack.y - pack.side && coordinates.rows <= pack.y)
     {
         row[coordinates.columns] = 'x';
     }
@@ -20,7 +19,8 @@ void print_bit_row_cases(struct bit_matrix* map, struct dimensions coordinates,
     }
 }
 
-void print_bit_row(struct bit_matrix* map, uint16_t y, struct largest_square pack)
+void print_bit_row(struct bit_matrix* map, uint16_t y,
+                   struct largest_square pack)
 {
     uint16_t x = 0;
     char* row = malloc(map->dimensions.columns + 1);
@@ -37,12 +37,10 @@ void print_bit_row(struct bit_matrix* map, uint16_t y, struct largest_square pac
 
 void print_bit_map(struct bit_matrix* map, struct largest_square pack)
 {
-    my_printf("%d\n", map->dimensions.rows);
     uint16_t y = 0;
     while (y < map->dimensions.rows)
     {
         print_bit_row(map, y, pack);
-        //my_printf("\n");
         y++;
     }
 }

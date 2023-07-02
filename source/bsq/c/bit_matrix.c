@@ -1,9 +1,10 @@
 #include "bit_matrix.h"
 
-void bit_matrix_set_bit(struct bit_matrix* map, struct dimensions coordinates, bool value)
+void bit_matrix_set_bit(struct bit_matrix* map, struct dimensions coordinates,
+                        bool value)
 {
-    uint32_t index = map->dimensions.columns * coordinates.rows
-                     + coordinates.columns;
+    uint32_t index =
+        map->dimensions.columns * coordinates.rows + coordinates.columns;
     struct div div = my_div(index, 8);
     if (value)
     {
@@ -33,8 +34,7 @@ void bit_matrix_deconstruct(struct bit_matrix* map)
     free(map);
 }
 
-void bit_matrix_initialize(struct bit_matrix* map,
-                           struct dimensions dimensions)
+void bit_matrix_initialize(struct bit_matrix* map, struct dimensions dimensions)
 {
     map->dimensions = dimensions;
     uint32_t product = map->dimensions.product(&map->dimensions);
