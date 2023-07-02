@@ -10,7 +10,8 @@ void print_bit_row_cases(struct bit_matrix* map, struct dimensions coordinates,
     {
         row[coordinates.base.columns] = 'x';
     }
-    else if (map->vtable->get_bit(map, coordinates.base.columns, coordinates.base.rows))
+    else if (map->vtable->get_bit(map, coordinates.base.columns,
+                                  coordinates.base.rows))
     {
         row[coordinates.base.columns] = '.';
     }
