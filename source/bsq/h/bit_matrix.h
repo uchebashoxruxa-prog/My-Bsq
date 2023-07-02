@@ -4,12 +4,12 @@
 #include <stdbool.h>  // bool
 #include <stdlib.h>   // malloc
 
-#include "structures.h"     // dimensions, string
-#include "my_stdio.h"       // my_printf, my_perror
-#include "my_stdlib.h"      // my_div
-#include "my_math.h"        // ceiling_divide
-#include "fill_bitmap.h"        // fill_bit_map
-#include "get_dimensions.h" // print_dimensions
+#include "structures.h"      // dimensions, string
+#include "my_stdio.h"        // my_printf, my_perror
+#include "my_stdlib.h"       // my_div
+#include "my_math.h"         // ceiling_divide
+#include "fill_bitmap.h"     // fill_bit_map
+#include "get_dimensions.h"  // print_dimensions
 
 struct bit_matrix* bit_matrix_initialize(struct bit_matrix* map,
                                          struct dimensions dimensions);

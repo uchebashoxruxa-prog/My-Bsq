@@ -17,8 +17,8 @@ License along with this program. If not, see
 #ifndef MY_BSQ_SOURCE_LIB_H_STRUCTURES_H_
 #define MY_BSQ_SOURCE_LIB_H_STRUCTURES_H_
 
-#include <stdint.h>  // uint16_t
-#include <stdbool.h> // bool
+#include <stdint.h>   // uint16_t
+#include <stdbool.h>  // bool
 
 struct dimensions_base
 {
